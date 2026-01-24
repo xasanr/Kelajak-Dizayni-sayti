@@ -1,0 +1,138 @@
+DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modern 5 Page Site</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#0e0f14;color:#fff;overflow-x:hidden}
+header{
+  position:fixed;top:0;left:0;right:0;z-index:10;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:18px 36px;background:rgba(14,15,20,.7);backdrop-filter:blur(10px)
+}
+header b{color:#6cf3c1;font-size:22px}
+nav a{
+  color:#fff;text-decoration:none;margin-left:18px;cursor:pointer
+}
+.page{
+  min-height:100vh;padding:120px 30px 60px;
+  display:none;animation:fade .6s
+}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(20px)}to{opacity:1}}
+.hero{
+  text-align:center;max-width:800px;margin:auto
+}
+.hero h1{font-size:64px}
+.hero p{color:#ddd;margin:18px 0}
+.btn{
+  display:inline-block;margin-top:16px;padding:14px 28px;border-radius:40px;
+  background:#6cf3c1;color:#000;text-decoration:none;font-weight:bold
+}
+.section{max-width:1100px;margin:auto}
+.grid{display:flex;flex-wrap:wrap;gap:24px;justify-content:center}
+.card{
+  width:280px;background:#171b26;border-radius:20px;padding:16px;
+  box-shadow:0 20px 40px rgba(0,0,0,.6)
+}
+.card img{width:100%;height:170px;border-radius:14px;object-fit:cover;margin-bottom:10px}
+footer{text-align:center;padding:30px;color:#aaa}
+</style>
+</head>
+<body>
+
+<header>
+  <b>NeoSite</b>
+  <nav>
+    <a onclick="show('home')">Bosh sahifa</a>
+    <a onclick="show('about')">Biz haqimizda</a>
+    <a onclick="show('services')">Xizmatlar</a>
+    <a onclick="show('gallery')">Galereya</a>
+    <a onclick="show('contact')">Aloqa</a>
+  </nav>
+</header>
+
+<!-- 1 -->
+<div id="home" class="page active">
+  <div class="hero">
+    <h1>Kelajak Dizayni</h1>
+    <p>Zamonaviy, tez va chiroyli saytlar biznesingizni yangi bosqichga olib chiqadi.</p>
+    <a class="btn" onclick="show('services')">Boshlash</a>
+  </div>
+</div>
+
+<!-- 2 -->
+<div id="about" class="page">
+  <div class="section">
+    <h2>Biz haqimizda</h2><br>
+    <div class="grid">
+      <div class="card">Innovatsion yondashuv</div>
+      <div class="card">Professional jamoa</div>
+      <div class="card">Sifat kafolati</div>
+    </div>
+  </div>
+</div>
+
+<!-- 3 -->
+<div id="services" class="page">
+  <div class="section">
+    <h2>Xizmatlar</h2><br>
+    <div class="grid" id="serv"></div>
+  </div>
+</div>
+
+<!-- 4 -->
+<div id="gallery" class="page">
+  <div class="section">
+    <h2>Galereya</h2><br>
+    <div class="grid" id="gal"></div>
+  </div>
+</div>
+
+<!-- 5 -->
+<div id="contact" class="page">
+  <div class="section">
+    <h2>Aloqa</h2><br>
+    <div class="grid">
+      <div class="card">Telefon: +998 xx xxx xx xx</div>
+      <div class="card">Email: info@site.uz</div>
+      <div class="card">Manzil: Toshkent</div>
+    </div>
+  </div>
+</div>
+
+<footer>© 2026 NeoSite</footer>
+
+<script>
+function show(id){
+  var p=document.getElementsByClassName("page");
+  for(var i=0;i<p.length;i++){p[i].className="page";}
+  document.getElementById(id).className="page active";
+}
+
+// Dynamic content
+var services=[
+ "Web Dizayn","Mobil moslashuv","SEO optimizatsiya",
+ "Brending","Reklama sahifalari","Texnik yordam"
+];
+var s=document.getElementById("serv");
+for(var i=0;i<services.length;i++){
+  var c=document.createElement("div");
+  c.className="card";
+  c.innerHTML=services[i];
+  s.appendChild(c);
+}
+
+var g=document.getElementById("gal");
+for(var j=1;j<=8;j++){
+  var d=document.createElement("div");
+  d.className="card";
+  d.innerHTML='<img src="https://picsum.photos/seed/p'+j+'/600/400" onerror="this.src=\'https://picsum.photos/600/400\'">';
+  g.appendChild(d);
+}
+</script>
+
+</body>
+</html>
